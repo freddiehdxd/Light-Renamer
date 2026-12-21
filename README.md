@@ -4,7 +4,7 @@ Light Renamer is a free Windows app for renaming multiple files and folders at o
 
 **[Download the Windows x64 installer](https://github.com/freddiehdxd/Light-Renamer/releases/latest/download/LightRenamer-Setup-x64.exe)** · **[Portable ZIP](https://github.com/freddiehdxd/Light-Renamer/releases/latest/download/LightRenamer-Windows-x64.zip)** · [Release notes and checksums](https://github.com/freddiehdxd/Light-Renamer/releases/latest)
 
-![Light Renamer in light mode replacing IMG_ with Gallery_ on seven photos and leaving Sunset.jpg unchanged](docs/images/batch-rename-windows.png)
+![Light Renamer in light mode replacing IMG_ with Iceland_ on seven photos and leaving Vik.jpg unchanged](docs/images/batch-rename-windows.png)
 
 ## How to batch rename files on Windows
 
@@ -44,6 +44,8 @@ Open **Presets → Load preset** and choose [kyoto-photos.lrpreset](examples/kyo
 For photos inside a folder called `Kyoto`, use **New name** with the pattern `<parent>-<num>`. Set **Start** and **Step** to 1, **Padding** to 3 and leave **Keep extension** on. Add a **Change case** rule for lowercase extensions. The first three names become `Kyoto-001.jpg`, `Kyoto-002.jpg` and `Kyoto-003.jpg`.
 
 ![Light Renamer in dark mode numbering eight photos using their Kyoto folder name and a three-digit counter](docs/images/number-photos-dark.png)
+
+[Screenshot photo credits](docs/images/README.md)
 
 ### Reuse filename patterns
 
