@@ -1,10 +1,10 @@
 # Light Renamer — Batch file renamer for Windows
 
-Rename multiple files and folders at once with a live, side-by-side preview. Light Renamer highlights exactly what changes, flags duplicate names and lets you undo the last batch. Use it to number photos, clean up filenames or replace text across a folder tree.
+Light Renamer is a free Windows app for renaming multiple files and folders at once. See image thumbnails beside the original filenames, compare changes side by side and spot duplicate names before you rename a batch. No account or subscription is needed.
 
 **[Download for Windows x64 (ZIP)](https://github.com/freddiehdxd/Light-Renamer/releases/latest/download/LightRenamer-Windows-x64.zip)** · [Release notes](https://github.com/freddiehdxd/Light-Renamer/releases/latest) · [Example preset](examples/kyoto-photos.lrpreset)
 
-![Light Renamer on Windows replacing IMG_ with Kyoto- and changing JPG to jpg, with eight files ready and one name conflict](docs/images/batch-rename-windows.png)
+![Photo thumbnails in the Original name column beside a live batch rename preview, with eight photos ready and one name conflict](docs/images/batch-rename-windows.png)
 
 ## How to batch rename files on Windows
 
@@ -16,6 +16,16 @@ Rename multiple files and folders at once with a live, side-by-side preview. Lig
 
 > [!IMPORTANT]
 > Rename immediately applies **every ready row** without a confirmation dialog. Selecting rows only controls inspection and removal. Press **Delete** to take selected items out of the list while leaving them on disk. Undo covers the most recent batch only.
+
+## Preview photos before renaming
+
+Drop a folder of images into Light Renamer. Thumbnails appear beside each filename in **Original name**. Select a row to see a larger image with its path and proposed name. Use the up and down arrows to browse the photos.
+
+- Images are decoded locally. Light Renamer never uploads your photos or writes thumbnail files to disk.
+- JPEG, PNG, WebP, GIF, BMP, TIFF, AVIF and ICO files are supported. Animated files show their first frame.
+- The app loads visible rows in the background and keeps a limited cache in memory. Press **F5** to reload images that changed on disk.
+- Files over 100 MiB or 50 megapixels, unsupported formats and unreadable images keep the standard file icon. They can still be renamed.
+- Turn off **View → Image thumbnails** to hide both image previews. The app remembers this setting.
 
 ## Bulk rename examples
 

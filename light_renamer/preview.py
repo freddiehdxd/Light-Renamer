@@ -6,6 +6,7 @@ from math import ceil
 import customtkinter as ctk
 
 from light_renamer.engine import PreviewRow
+from light_renamer.thumbnails import IMAGE_SUFFIXES, ThumbnailCache
 from light_renamer.ui import (
     ALERT_BG, BORDER, ERROR, ICON, LINK, MUTED, PANEL, READY, REMOVED, TEXT,
     TINT, WARNING, WASH, changes, status_label,
@@ -13,7 +14,7 @@ from light_renamer.ui import (
 
 
 class PreviewTable(ctk.CTkFrame):
-    def __init__(self, parent, on_select, hint):
+    def __init__(self, parent, on_select, hint, detail_image):
         super().__init__(parent, fg_color=PANEL, corner_radius=0)
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
@@ -24,6 +25,10 @@ class PreviewTable(ctk.CTkFrame):
         self.anchor = self.current = self.first = 0
         self.compact = False
         self.highlight = True
+        self.show_images = True
+        self.thumbnails = ThumbnailCache(self, self.draw)
+        self.detail_image = detail_image
+        self.detail_photo = None
         self._paint_pending = False
         self._reveal_selection = False
         self.canvas = tk.Canvas(self, width=1, height=1, bd=0, highlightthickness=0, takefocus=True)
@@ -42,6 +47,11 @@ class PreviewTable(ctk.CTkFrame):
     def px(self, size):
         return round(self._apply_widget_scaling(size))
 
+    def destroy(self):
+        self.thumbnails.close()
+        self.detail_photo = None
+        super().destroy()
+
     def style(self):
         self.font = font.Font(self, family="Segoe UI", size=-self.px(14))
         self.small = font.Font(self, family="Segoe UI Semibold", size=-self.px(13))
@@ -51,6 +61,9 @@ class PreviewTable(ctk.CTkFrame):
         self.header = self.px(36)
         self.height = self.px(34 if self.compact else 44)
         self.canvas.configure(background=self._apply_appearance_mode(PANEL))
+        self.detail_image.configure(background=self._apply_appearance_mode(WASH))
+        if not self.show_images:
+            self.thumbnails.clear()
         self.draw()
 
     def _set_scaling(self, *args):
@@ -69,6 +82,8 @@ class PreviewTable(ctk.CTkFrame):
         if not keep:
             self.selected.clear()
             self.current = self.anchor = 0
+        if not rows:
+            self.thumbnails.clear()
         self.draw()
         self.on_select()
 
@@ -177,6 +192,22 @@ class PreviewTable(ctk.CTkFrame):
             self._paint_pending = True
             self.after_idle(self._paint)
 
+    def _photo(self, row, side):
+        if self.show_images and row.entry.kind == "file" and row.original_path.suffix.lower() in IMAGE_SUFFIXES:
+            return self.thumbnails.get(row.original_path, self.px(side))
+        return None
+
+    def _paint_detail(self):
+        photo = self._photo(self.rows[self.current], 96) if self.selected else None
+        if self.detail_photo is photo:
+            return
+        self.detail_image.configure(image=photo or "")
+        self.detail_photo = photo
+        if photo:
+            self.detail_image.grid(row=0, column=0, padx=(self.px(8), 0), pady=self.px(6))
+        else:
+            self.detail_image.grid_remove()
+
     def _paint(self):
         c, p = self.canvas, self.px
         n = len(self.rows)
@@ -194,6 +225,7 @@ class PreviewTable(ctk.CTkFrame):
         self._paint_pending = False
         w, h = c.winfo_width(), c.winfo_height()
         c.delete("all")
+        self._paint_detail()
         if w < p(180):
             return
         if not n:
@@ -218,13 +250,17 @@ class PreviewTable(ctk.CTkFrame):
             elif r.error:
                 self._box(0, top, w, top+self.height, ALERT_BG)
             self._box(0, top+self.height-1, w, top+self.height, BORDER)
-            glyph = "\ue8da" if r.entry.kind == "folder" else "\ue7c3"
-            self._label(p(12), y, glyph, MUTED, self.icon)
+            photo = self._photo(r, 26 if self.compact else 36)
+            if photo:
+                c.create_image(p(27), y, image=photo, tags=("thumbnail",))
+            else:
+                glyph = "\ue8da" if r.entry.kind == "folder" else "\ue7c3"
+                self._label(p(27), y, glyph, MUTED, self.icon, "center")
             if self.highlight and r.original_name != r.new_name:
                 old, new = changes(r.original_name, r.new_name)
             else:
                 old, new = [(r.original_name, False)], [(r.new_name, False)]
-            self._filename(p(39), y, split-p(58), old, True)
+            self._filename(p(54), y, split-p(73), old, True)
             self._label(split, y, "\ue72a", MUTED, self.icon, "center")
             self._filename(split+p(24), y, status-split-p(42), new, False)
             label = status_label(r)

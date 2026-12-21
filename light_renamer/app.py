@@ -51,6 +51,7 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
         self.sidebar_visible = tk.BooleanVar(value=prefs.get("sidebar", True) is not False)
         self.compact = tk.BooleanVar(value=prefs.get("compact") is True)
         self.highlight = tk.BooleanVar(value=prefs.get("highlight", True) is not False)
+        self.show_images = tk.BooleanVar(value=prefs.get("show_images", True) is not False)
         self.entries: list[FileEntry] = []
         self.methods = self._load_startup_methods()
         self.preview_rows: list[PreviewRow] = []
@@ -110,7 +111,7 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
             menu.add_radiobutton(label=mode, value=mode, variable=self.mode, command=self.apply_view)
         menu.add_separator()
         for label, var in [("Show rules", self.sidebar_visible), ("Compact rows", self.compact),
-                           ("Highlight changes", self.highlight)]:
+                           ("Highlight changes", self.highlight), ("Image thumbnails", self.show_images)]:
             menu.add_checkbutton(label=label, variable=var, command=self.apply_view)
         self._popup(menu, self.view_button)
 
@@ -138,9 +139,11 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
             self.sidebar_button.configure(text="\ue76c")
         self.file_tree.compact = self.compact.get()
         self.file_tree.highlight = self.highlight.get()
+        self.file_tree.show_images = self.show_images.get()
         self.file_tree.style()
         prefs = dict(mode=self.mode.get(), sidebar=self.sidebar_visible.get(),
-                     compact=self.compact.get(), highlight=self.highlight.get())
+                     compact=self.compact.get(), highlight=self.highlight.get(),
+                     show_images=self.show_images.get())
         try:
             PREFERENCES.write_text(json.dumps(prefs), encoding="utf-8")
         except OSError:
@@ -222,10 +225,14 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
         self.location.grid(row=0, column=2, sticky="ew", padx=14)
         self.remove_button = self._button(header, "Remove selected", self.remove_selected_entries, 134, flat=True)
         self.clear_button = self._button(header, "Clear list", self.clear_entries, 82, flat=True)
-        self.file_tree = PreviewTable(area, self._update_details, self.drop_hint_var)
+        self.detail_panel = ctk.CTkFrame(area, fg_color=WASH, corner_radius=8)
+        self.detail_panel.grid_columnconfigure(1, weight=1)
+        detail_image = tk.Label(self.detail_panel, borderwidth=0, highlightthickness=0)
+        self.file_tree = PreviewTable(area, self._update_details, self.drop_hint_var, detail_image)
         self.file_tree.grid(row=1, column=0, sticky="nsew")
-        self.details = ctk.CTkTextbox(area, height=80, wrap="char", font=SMALL, fg_color=WASH,
+        self.details = ctk.CTkTextbox(self.detail_panel, height=80, wrap="char", font=SMALL, fg_color=WASH,
                                       text_color=TEXT, border_width=0, corner_radius=8)
+        self.details.grid(row=0, column=1, sticky="nsew")
         summary = ctk.CTkFrame(area, fg_color=PANEL)
         summary.grid(row=3, column=0, sticky="ew", pady=9)
         summary.grid_columnconfigure(2, weight=1)
@@ -262,7 +269,7 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
         self.bind("<Control-o>", lambda _: self.add_files())
         self.bind("<Control-s>", lambda _: self.save_preset())
         self.bind("<Control-b>", lambda _: self.toggle_sidebar())
-        self.bind("<F5>", lambda _: self.refresh_preview())
+        self.bind("<F5>", self._refresh_files)
         self.file_tree.canvas.bind("<Delete>", lambda _: self.remove_selected_entries())
 
     def _bind_restore_repaint(self) -> None:
@@ -720,6 +727,10 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
             self.after_cancel(self._preview_after)
         self._preview_after = self.after(180, self.refresh_preview)
 
+    def _refresh_files(self, _event=None):
+        self.file_tree.thumbnails.clear()
+        self.refresh_preview()
+
     def refresh_preview(self):
         self.batch_result.configure(text="")
         if self._preview_after:
@@ -752,14 +763,14 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
         selected = self.file_tree.selected
         if not selected:
             self.remove_button.grid_forget()
-            self.details.grid_forget()
+            self.detail_panel.grid_forget()
             return
         self.remove_button.grid(row=0, column=3)
         row = self.preview_rows[self.file_tree.current]
         info = f"{row.entry.kind.capitalize()}  ·  {row.status}"
         if len(selected) > 1:
             info = f"{len(selected)} selected  ·  {info}"
-        self.details.grid(row=2, column=0, sticky="ew", pady=(8, 0))
+        self.detail_panel.grid(row=2, column=0, sticky="ew", pady=(8, 0))
         self.details.configure(state="normal")
         self.details.delete("1.0", "end")
         self.details.insert("1.0", f"{info}\n{row.original_path}\n→  {row.new_name}")
@@ -825,6 +836,7 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
         if result.operations:
             save_undo_log(UNDO_LOG, result.operations)
             self._update_entries_after_batch(result.operations)
+            self.file_tree.thumbnails.clear()
 
         # A double-click must not apply an additive rule twice and replace the undo log.
         self._rename_cooldown = True
@@ -853,6 +865,7 @@ class LightRenamerApp(ctk.CTk, TkinterDnD.DnDWrapper):
 
         result = undo_operations(operations)
         if result.operations:
+            self.file_tree.thumbnails.clear()
             for operation in result.operations:
                 self._apply_operation_to_entries(operation, reverse=True)
         if not result.errors and UNDO_LOG.exists():
