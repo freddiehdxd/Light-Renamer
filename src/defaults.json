@@ -1,0 +1,51 @@
+{
+  "new_name": {
+    "pattern": "<name>_<num>",
+    "start": 1,
+    "step": 1,
+    "pad": 2,
+    "keep_extension": true
+  },
+  "replace": {
+    "find": "",
+    "replace": "",
+    "occurrence": "All",
+    "nth": 1,
+    "case_sensitive": false,
+    "regex": false,
+    "apply_to": "Name"
+  },
+  "add": {
+    "text": "",
+    "position": "Suffix",
+    "index": 0,
+    "apply_to": "Name",
+    "start": 1,
+    "step": 1,
+    "pad": 2
+  },
+  "remove": {
+    "start": 1,
+    "count": 1,
+    "from_end": false,
+    "apply_to": "Name"
+  },
+  "renumber": {
+    "position": "Suffix",
+    "separator": " ",
+    "start": 1,
+    "step": 1,
+    "pad": 2,
+    "index": 0,
+    "apply_to": "Name"
+  },
+  "case": {
+    "case": "Title",
+    "apply_to": "Name"
+  },
+  "trim": {
+    "mode": "Edges and collapse spaces",
+    "characters": "",
+    "apply_to": "Name"
+  }
+}

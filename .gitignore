@@ -22,3 +22,7 @@ last_undo.json
 appearance.json
 Thumbs.db
 Desktop.ini
+node_modules/
+web-dist/
+src-tauri/target/
+src-tauri/gen/

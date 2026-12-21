@@ -2,20 +2,20 @@
 
 Light Renamer is a free Windows app for renaming multiple files and folders at once. See image thumbnails beside the original filenames, compare changes side by side and spot duplicate names before you rename a batch. No account or subscription is needed.
 
-**[Download for Windows x64 (ZIP)](https://github.com/freddiehdxd/Light-Renamer/releases/latest/download/LightRenamer-Windows-x64.zip)** · [Release notes](https://github.com/freddiehdxd/Light-Renamer/releases/latest) · [Example preset](examples/kyoto-photos.lrpreset)
+The Windows x64 build uses Rust, Tauri 2 and the Microsoft Edge WebView2 runtime. All renaming and image processing happens on your computer. The app has no ads, paid features or sign-in. [Example preset](examples/kyoto-photos.lrpreset)
 
-![Photo thumbnails in the Original name column beside a live batch rename preview, with eight photos ready and one name conflict](docs/images/batch-rename-windows.png)
+![Light Renamer showing seven proposed changes and one unchanged filename](docs/images/desktop-preview.png)
 
 ## How to batch rename files on Windows
 
-1. **Extract the entire ZIP** and open `LightRenamer.exe`. Keep the `_internal` folder beside it. The download includes the Python runtime.
+1. **Run the installer** or extract the portable ZIP and open `LightRenamer.exe`. The portable app needs WebView2 on the computer.
 2. **Drag files or folders** from File Explorer into the preview. Use the arrow beside **Add folder** to control subfolder scanning and whether folders themselves should be renamed.
-3. **Set up your rules.** Open a rule to edit it, use the arrows to change its order, or turn it off with the switch. Rules run from top to bottom.
-4. **Check the preview.** Red marks removed text and blue marks new text. Select a row to inspect the full path or read a conflict message.
+3. **Set up your rules.** Open a rule to edit it or turn it off with its switch. Drag the six-dot handle to change the order or click it to move, duplicate or delete a rule. Rules run from top to bottom.
+4. **Check the preview.** Blue marks changed text in the proposed name. Select a row to inspect full paths or a conflict. Search, filter and sort affect only the display. Click a heading three times to return to import order. Numbering always follows import order.
 5. **Click Rename** to apply the changes. The result appears beside **Undo**.
 
 > [!IMPORTANT]
-> Rename immediately applies **every ready row** without a confirmation dialog. Selecting rows only controls inspection and removal. Press **Delete** to take selected items out of the list while leaving them on disk. Undo covers the most recent batch only.
+> Rename immediately applies **every ready row**, including hidden results, without a confirmation dialog. Selecting rows only controls inspection and removal. Press **Delete** to take selected items out of the list while leaving them on disk. Undo covers the most recent batch only.
 
 ## Preview photos before renaming
 
@@ -25,25 +25,23 @@ Drop a folder of images into Light Renamer. Thumbnails appear beside each filena
 - JPEG, PNG, WebP, GIF, BMP, TIFF, AVIF and ICO files are supported. Animated files show their first frame.
 - The app loads visible rows in the background and keeps a limited cache in memory. Press **F5** to reload images that changed on disk.
 - Files over 100 MiB or 50 megapixels, unsupported formats and unreadable images keep the standard file icon. They can still be renamed.
-- Turn off **View → Image thumbnails** to hide both image previews. The app remembers this setting.
+- Turn off **Settings → Image thumbnails** to hide both image previews. The app remembers this setting.
 
 ## Bulk rename examples
 
 | Task | Rule settings | Before → After |
 | --- | --- | --- |
-| Replace a camera prefix | **Replace** `IMG_` with `Kyoto-` on the name | `IMG_1042.JPG` → `Kyoto-1042.JPG` |
+| Replace a camera prefix | **Find & replace** `IMG_` with `Kyoto-` on the name | `IMG_1042.JPG` → `Kyoto-1042.JPG` |
 | Make extensions lowercase | **Change case** → Lower → Extension | `Kyoto-1042.JPG` → `Kyoto-1042.jpg` |
 | Add a project prefix | **Add text** → Prefix → `Client-` | `Brief.pdf` → `Client-Brief.pdf` |
-| Number tracks | **Renumber** → Suffix, separator `-`, padding 2 | `Intro.wav` → `Intro-01.wav` |
-| Remove a draft suffix | **Replace** with regular expression `_draft[0-9]+$` and an empty replacement on the name | `report_draft12.docx` → `report.docx` |
+| Number tracks | **Numbering** → Suffix, separator `-`, padding 2 | `Intro.wav` → `Intro-01.wav` |
+| Remove a draft suffix | **Find & replace** with regular expression `_draft[0-9]+$` and an empty replacement on the name | `report_draft12.docx` → `report.docx` |
 
-To reproduce the first screenshot, open **Presets → Load preset** and choose `kyoto-photos.lrpreset` from the ZIP’s `examples` folder. It combines the first two rules. Change `Kyoto-` to any label you like.
+Open **Presets → Load preset** and choose `kyoto-photos.lrpreset` from the ZIP. It combines the first two rules. Change `Kyoto-` to any label you like.
 
 ### Number photos using the folder name
 
 For photos inside a folder called `Kyoto`, use **New name** with the pattern `<parent>-<num>`. Set **Start** and **Step** to 1, **Padding** to 3 and leave **Keep extension** on. Add a **Change case** rule for lowercase extensions. The first three names become `Kyoto-001.jpg`, `Kyoto-002.jpg` and `Kyoto-003.jpg`.
-
-![Light Renamer dark mode showing a parent folder and three-digit counter for sequential photo filenames](docs/images/number-photos-dark.png)
 
 ### Reuse filename patterns
 
@@ -68,7 +66,7 @@ Under **If name exists**, choose **Flag conflict** to highlight the affected row
 
 Save reusable rule lists as `.lrpreset` files. Light Renamer can also import supported rules from Advanced Renamer `.aren` backups in JSON and older 3.x text formats. Common increment tags such as `<IncNr>` become `<num>`. Check the preview after importing because unsupported metadata tags remain literal and some rules may be omitted.
 
-The **View** menu controls light, dark and system appearance, compact rows and change highlighting. The app stores the current rules, view preferences and last undo log in `%LOCALAPPDATA%\LightRenamer`.
+The **Settings** menu controls light, dark and system appearance, compact rows and change highlighting. The app stores the current rules, view preferences and last undo log in `%LOCALAPPDATA%\LightRenamer`.
 
 | Shortcut | Action |
 | --- | --- |
@@ -80,17 +78,26 @@ The **View** menu controls light, dark and system appearance, compact rows and c
 
 ## Run from source
 
-The Windows app uses Python, CustomTkinter and tkinterdnd2. The release was built with 64-bit Python 3.11. From the project directory, run the following in PowerShell.
+The desktop build uses the Rust MSVC toolchain, Visual Studio C++ Build Tools with a Windows SDK, Node.js with npm and WebView2. Run these commands from the repository root in PowerShell.
 
 ```powershell
 .\run.ps1
 ```
 
-The script creates a local virtual environment and installs the dependencies. To run the tests and build the Windows executable, close any local copy running from the output folder and run these commands.
+The development script installs missing dependencies and launches Tauri. To run native tests and build the x64 installer and portable ZIP, close any running build and use the release script. The optional desktop check runs the built app with temporary copies of Windows sample images and an isolated profile.
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests
 .\build.ps1
+node tests/desktop.mjs
 ```
 
-PyInstaller writes the app to `dist\LightRenamer\`. Keep that folder together when distributing the build. A local `backup.lrpreset` in the project root is bundled by the build script as a first-run default. Leave it out of public builds.
+Find the output in `dist\v0.3.0\`. The build excludes private backup presets. The previous Python version remains in `light_renamer/` for comparison. Python is only needed for the legacy tests and the optional cross-engine check.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe tests/parity.py
+```
+
+See [Migration and verification](docs/migration.md) for the implementation inventory and test coverage.

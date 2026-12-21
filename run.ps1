@@ -1,10 +1,8 @@
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-
-if (-not (Test-Path ".venv")) {
-    python -m venv .venv
+if (-not (Test-Path -LiteralPath 'node_modules\.bin\tauri.cmd')) {
+    npm.cmd ci --no-audit --no-fund
+    if ($LASTEXITCODE) { throw 'Installing dependencies failed' }
 }
-
-$python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
-& $python -m pip install -r requirements.txt
-& $python -m light_renamer.app
+npm.cmd run tauri -- dev
+if ($LASTEXITCODE) { throw 'Could not run Light Renamer' }

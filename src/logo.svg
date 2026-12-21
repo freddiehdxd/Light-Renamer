@@ -1,0 +1,8 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="paper" x1="0" y1="1" x2=".98" y2=".04"><stop stop-color="#4167ff"/><stop offset=".48" stop-color="#6686ff"/><stop offset="1" stop-color="#3258ff"/></linearGradient></defs>
+<path fill="url(#paper)" d="M43 8H169L239 77V219Q239 248 210 248H43Q17 248 17 221V35Q17 8 43 8Z"/>
+<path fill="#123efa" d="M169 8V59Q169 77 188 77H239Z"/>
+<path fill="#1446ec" opacity=".37" d="M174 69L239 134V77H190Z"/>
+<g fill="none" stroke="white" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 2)">
+<path d="M57 208L68 167L157 78Q165 70 173 78L188 93Q196 101 188 109L99 198Z"/>
+<path d="M143 92L174 123M68 167L99 198"/></g></svg>
