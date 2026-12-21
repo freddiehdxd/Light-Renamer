@@ -1,0 +1,24 @@
+# Python and local tools
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.env*
+
+# PyInstaller outputs and local test captures
+/build/
+/dist/
+/*.spec
+/*.png
+/*.zip
+
+# User presets, imported backups and local state
+*.aren
+*.lrpreset
+!examples/*.lrpreset
+last_undo.json
+appearance.json
+Thumbs.db
+Desktop.ini

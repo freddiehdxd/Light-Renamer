@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "methods": [
+    {
+      "method_type": "replace",
+      "params": {
+        "find": "IMG_",
+        "replace": "Kyoto-",
+        "occurrence": "First",
+        "apply_to": "Name"
+      },
+      "enabled": true
+    },
+    {
+      "method_type": "case",
+      "params": {
+        "case": "Lower",
+        "apply_to": "Extension"
+      },
+      "enabled": true
+    }
+  ]
+}
