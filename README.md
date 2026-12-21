@@ -2,9 +2,9 @@
 
 Light Renamer is a free Windows app for renaming multiple files and folders at once. See image thumbnails beside the original filenames, compare changes side by side and spot duplicate names before you rename a batch. No account or subscription is needed.
 
-The Windows x64 build uses Rust, Tauri 2 and the Microsoft Edge WebView2 runtime. All renaming and image processing happens on your computer. The app has no ads, paid features or sign-in. [Example preset](examples/kyoto-photos.lrpreset)
+**[Download the Windows x64 installer](https://github.com/freddiehdxd/Light-Renamer/releases/latest/download/LightRenamer-Setup-x64.exe)** · **[Portable ZIP](https://github.com/freddiehdxd/Light-Renamer/releases/latest/download/LightRenamer-Windows-x64.zip)** · [Release notes and checksums](https://github.com/freddiehdxd/Light-Renamer/releases/latest)
 
-![Light Renamer showing seven proposed changes and one unchanged filename](docs/images/desktop-preview.png)
+![Light Renamer in light mode replacing IMG_ with Gallery_ on seven photos and leaving Sunset.jpg unchanged](docs/images/batch-rename-windows.png)
 
 ## How to batch rename files on Windows
 
@@ -37,11 +37,13 @@ Drop a folder of images into Light Renamer. Thumbnails appear beside each filena
 | Number tracks | **Numbering** → Suffix, separator `-`, padding 2 | `Intro.wav` → `Intro-01.wav` |
 | Remove a draft suffix | **Find & replace** with regular expression `_draft[0-9]+$` and an empty replacement on the name | `report_draft12.docx` → `report.docx` |
 
-Open **Presets → Load preset** and choose `kyoto-photos.lrpreset` from the ZIP. It combines the first two rules. Change `Kyoto-` to any label you like.
+Open **Presets → Load preset** and choose [kyoto-photos.lrpreset](examples/kyoto-photos.lrpreset) from the ZIP. It combines the first two rules. Change `Kyoto-` to any label you like.
 
 ### Number photos using the folder name
 
 For photos inside a folder called `Kyoto`, use **New name** with the pattern `<parent>-<num>`. Set **Start** and **Step** to 1, **Padding** to 3 and leave **Keep extension** on. Add a **Change case** rule for lowercase extensions. The first three names become `Kyoto-001.jpg`, `Kyoto-002.jpg` and `Kyoto-003.jpg`.
+
+![Light Renamer in dark mode numbering eight photos using their Kyoto folder name and a three-digit counter](docs/images/number-photos-dark.png)
 
 ### Reuse filename patterns
 

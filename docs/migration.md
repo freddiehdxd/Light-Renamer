@@ -16,7 +16,7 @@ The Windows app now uses a native Rust engine, Tauri 2, React and TypeScript. Th
 | Preview | `src/Preview.tsx`, `src/Difference.tsx` | Virtual rows, grapheme-aware highlighting, multi-selection, status details, summary, search, filtering and display sorting |
 | Tooling | `build.ps1`, `run.ps1`, `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `src/env.d.ts`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, `src-tauri/build.rs`, `src-tauri/icons/`, `.gitignore` | Windows development, native tests, release build, NSIS installer and portable ZIP |
 | Verification | `src-tauri/src/tests.rs`, `tests/parity.py`, `tests/desktop.mjs` | Native tests, differential comparisons and desktop automation with a temporary profile |
-| Documentation | `README.md`, `docs/migration.md`, `docs/images/desktop-preview.png` | Updated user instructions, build details and actual WebView2 capture |
+| Documentation | `README.md`, `docs/migration.md`, `docs/images/` | Updated user instructions, build details and light and dark WebView2 captures |
 
 ## Behavior and compatibility
 
@@ -38,4 +38,4 @@ The Windows app now uses a native Rust engine, Tauri 2, React and TypeScript. Th
 
 ## Remaining manual checks
 
-The binaries are unsigned. The installer was built but was not installed or uninstalled. Check a clean Windows machine, actual Explorer drops into an open window, native picker dialogs, window snapping and mixed-DPI monitors before publishing. The automated tests do not cover every image codec, custom regex, filesystem permission or network share. No release was uploaded.
+The binaries are unsigned. The installer was built but installation and removal have not been tested on a clean Windows machine. Explorer drops into an open window, native picker dialogs, window snapping and mixed-DPI monitors still need manual checks. The automated tests do not cover every image codec, custom regex, filesystem permission or network share.
